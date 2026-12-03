@@ -51,6 +51,10 @@ L'app s'ouvre ensuite en plein écran, avec son icône, comme une app classique.
 
 **Style** : les couleurs et les formes sont définies dans `src/styles.css` (variables en haut du fichier).
 
+## Essayage virtuel
+
+Le bouton « Essayer sur moi » (onglet Créer) envoie la photo de Marie et le haut ou la veste choisis à la démo publique d'**IDM-VTON** sur Hugging Face (`src/lib/tryon.ts`). C'est gratuit mais limité : le quota journalier de GPU est petit, il peut y avoir de l'attente, et la démo ne gère que le haut du corps. La photo d'essayage et un jeton Hugging Face facultatif se règlent dans *Garde-robe › Ma photo d'essayage*. Les résultats sont gardés en cache sur le téléphone. Le modèle IDM-VTON est sous licence non commerciale.
+
 ## Licence à connaître
 
 `@imgly/background-removal` est sous licence AGPL-3.0. Pour un usage personnel, ça ne pose aucun problème. Si l'app devenait un jour un service public ou commercial, il faudrait soit publier le code source, soit passer par leur licence commerciale ou par un autre outil de détourage.

@@ -8,6 +8,8 @@ import Suggestions from './pages/Suggestions';
 import Creator from './pages/Creator';
 import Wardrobe from './pages/Wardrobe';
 import AddItem from './pages/AddItem';
+import TryOn from './pages/TryOn';
+import Me from './pages/Me';
 import { TabBar } from './components/ui';
 
 registerSW({ immediate: true });
@@ -16,7 +18,7 @@ navigator.storage?.persist?.();
 
 function Shell() {
   const { pathname } = useLocation();
-  const hideTabs = pathname.startsWith('/ajouter') || pathname.startsWith('/vetement');
+  const hideTabs = ['/ajouter', '/vetement', '/essayage', '/moi'].some((p) => pathname.startsWith(p));
   return (
     <>
       <Routes>
@@ -26,6 +28,8 @@ function Shell() {
         <Route path="/garde-robe" element={<Wardrobe />} />
         <Route path="/ajouter" element={<AddItem />} />
         <Route path="/vetement/:id" element={<AddItem />} />
+        <Route path="/essayage" element={<TryOn />} />
+        <Route path="/moi" element={<Me />} />
       </Routes>
       {!hideTabs && <TabBar />}
     </>

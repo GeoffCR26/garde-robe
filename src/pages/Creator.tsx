@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, markWorn } from '../db';
 import { CATEGORIES, type Category, type Item } from '../types';
@@ -21,6 +21,7 @@ export default function Creator() {
   const [tab, setTab] = useState<Category>('haut');
   const [toast, setToast] = useState<string>();
   const touchX = useRef<number | null>(null);
+  const nav = useNavigate();
 
   const byCat = useMemo(() => {
     const m: Record<string, Item[]> = {};
@@ -106,6 +107,18 @@ export default function Creator() {
           </div>
         ))}
       </div>
+
+      <button
+        className="btn primary block"
+        disabled={!get('haut') && !get('veste')}
+        onClick={() => {
+          const p = new URLSearchParams();
+          for (const c of ['haut', 'veste', 'bas'] as Category[]) if (sel[c] !== undefined) p.set(c, String(sel[c]));
+          nav(`/essayage?${p}`);
+        }}
+      >
+        <Icon name="sparkle" size={19} />Essayer sur moi
+      </button>
 
       <div className="row" style={{ gap: 6, overflowX: 'auto' }}>
         {TABS.map((c) => (

@@ -179,3 +179,7 @@ html, body { overflow-x: hidden; }
 .board-wrap .arrow.left { left: 6px; }
 .board-wrap .arrow.right { right: 6px; }
 .suggestion .looks { width: 120px; padding: 0; background: none; }
+.spinner { width: 36px; height: 36px; border-radius: 999px; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tryon-result { border-radius: 24px; overflow: hidden; background: var(--card); }
+.tryon-result img { width: 100%; height: auto; }

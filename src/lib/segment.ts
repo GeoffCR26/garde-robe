@@ -1,6 +1,6 @@
 // Isolation d'un vêtement porté par quelqu'un (photo de mannequin, selfie miroir…)
 // Modèle de segmentation de vêtements SegFormer B2 (licence MIT), exécuté dans le navigateur.
-// Il est téléchargé au premier usage (une trentaine de Mo) puis gardé en cache.
+// Il est téléchargé au premier usage (environ 110 Mo) puis gardé en cache.
 import type { Category } from '../types';
 
 const LABELS: Record<Category, string[]> = {
@@ -19,7 +19,7 @@ async function getSegmenter(onProgress?: (p: number) => void) {
     segmenter = (async () => {
       const { pipeline } = await import('@huggingface/transformers');
       return pipeline('image-segmentation', 'Xenova/segformer_b2_clothes', {
-        dtype: 'q8',
+        dtype: 'fp32', // la version compressée (q8) donnait des masques inutilisables
         device: 'wasm',
         progress_callback: (e: { status: string; progress?: number }) => {
           if (e.status === 'progress' && e.progress !== undefined) onProgress?.(e.progress / 100);

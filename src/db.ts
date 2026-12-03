@@ -8,12 +8,25 @@ export const db = new Dexie('garde-robe') as Dexie & {
   items: EntityTable<Item, 'id'>;
   outfits: EntityTable<Outfit, 'id'>;
   worn: EntityTable<Worn, 'id'>;
+  settings: EntityTable<{ key: string; value: unknown }, 'key'>;
+  tryons: EntityTable<TryOnResult, 'id'>;
 };
+
+export interface TryOnResult {
+  id?: number;
+  key: string; // photo utilisée + pièces essayées
+  image: Blob;
+  createdAt: number;
+}
 
 db.version(1).stores({
   items: '++id, category, createdAt',
   outfits: '++id, createdAt',
   worn: '++id, date'
+});
+db.version(2).stores({
+  settings: 'key',
+  tryons: '++id, key, createdAt'
 });
 
 export const today = () => new Date().toISOString().slice(0, 10);

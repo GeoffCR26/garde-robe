@@ -82,7 +82,12 @@ export default function Wardrobe() {
         </div>
       )}
 
-      <div className="row" style={{ marginTop: 12 }}>
+      <Link to="/moi" className="card row" style={{ marginTop: 12, gap: 12 }}>
+        <span className="icon-btn" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><Icon name="camera" size={20} /></span>
+        <span className="stack" style={{ gap: 2, flex: 1 }}><strong>Ma photo d'essayage</strong><span className="small muted">Pour voir les tenues sur toi</span></span>
+        <Icon name="right" size={18} />
+      </Link>
+      <div className="row">
         <button className="btn small" style={{ flex: 1 }} onClick={backup}>Sauvegarder</button>
         <button className="btn small" style={{ flex: 1 }} onClick={() => fileRef.current?.click()}>Restaurer</button>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => restore(e.target.files?.[0])} />
