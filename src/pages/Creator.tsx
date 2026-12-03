@@ -1,17 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, markWorn } from '../db';
 import { CATEGORIES, type Category, type Item } from '../types';
 import { Icon, ItemImg, Toast } from '../components/ui';
-import { Mannequin } from '../components/Mannequin';
+import { FlatLay } from '../components/FlatLay';
 
 type Selection = Partial<Record<Category, number>>;
 const TABS: Category[] = ['haut', 'bas', 'chaussures', 'veste'];
 const ZONES: { cat: Category; top: string; label: string }[] = [
-  { cat: 'haut', top: '32%', label: 'le haut' },
-  { cat: 'bas', top: '64%', label: 'le bas' },
-  { cat: 'chaussures', top: '88%', label: 'les chaussures' }
+  { cat: 'haut', top: '23%', label: 'le haut' },
+  { cat: 'bas', top: '62%', label: 'le bas' },
+  { cat: 'chaussures', top: '89%', label: 'les chaussures' }
 ];
 
 export default function Creator() {
@@ -20,6 +20,7 @@ export default function Creator() {
   const [sel, setSel] = useState<Selection>({});
   const [tab, setTab] = useState<Category>('haut');
   const [toast, setToast] = useState<string>();
+  const touchX = useRef<number | null>(null);
 
   const byCat = useMemo(() => {
     const m: Record<string, Item[]> = {};
@@ -83,12 +84,25 @@ export default function Creator() {
         </div>
       </div>
 
-      <div className="stage">
-        <Mannequin haut={get('haut')} bas={get('bas')} chaussures={get('chaussures')} veste={get('veste')} />
+      <div
+        className="board-wrap"
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 45) step(tab, dx < 0 ? 1 : -1);
+        }}
+      >
+        <FlatLay
+          pieces={{ haut: get('haut'), bas: get('bas'), chaussures: get('chaussures'), veste: get('veste') }}
+          active={tab}
+          onPick={(c) => setTab(c)}
+        />
         {ZONES.map((z) => (
           <div key={z.cat}>
-            <button className="icon-btn arrow left" style={{ top: `calc(${z.top} - 22px)` }} aria-label={`Précédent pour ${z.label}`} onClick={() => step(z.cat, -1)}><Icon name="left" size={18} /></button>
-            <button className="icon-btn arrow right" style={{ top: `calc(${z.top} - 22px)` }} aria-label={`Suivant pour ${z.label}`} onClick={() => step(z.cat, 1)}><Icon name="right" size={18} /></button>
+            <button className="icon-btn arrow left" style={{ top: `calc(${z.top} - 19px)` }} aria-label={`Précédent pour ${z.label}`} onClick={() => step(z.cat, -1)}><Icon name="left" size={18} /></button>
+            <button className="icon-btn arrow right" style={{ top: `calc(${z.top} - 19px)` }} aria-label={`Suivant pour ${z.label}`} onClick={() => step(z.cat, 1)}><Icon name="right" size={18} /></button>
           </div>
         ))}
       </div>

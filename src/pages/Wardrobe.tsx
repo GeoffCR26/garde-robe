@@ -5,6 +5,7 @@ import { db, exportBackup, importBackup } from '../db';
 import { CATEGORIES, type Category, type Item, type Outfit } from '../types';
 import { Icon, ItemImg, Toast } from '../components/ui';
 import { creatorLink } from './Suggestions';
+import { FlatLay } from '../components/FlatLay';
 
 export default function Wardrobe() {
   const [view, setView] = useState<'pieces' | 'tenues'>('pieces');
@@ -97,11 +98,10 @@ function OutfitCard({ outfit, byId }: { outfit: Outfit; byId: Map<number, Item> 
   const [haut, bas, chaussures, veste] = pieces;
   return (
     <div className="card row" style={{ gap: 12 }}>
-      <div className="row" style={{ gap: 4, flex: 1, minWidth: 0 }}>
-        {pieces.filter(Boolean).map((it) => (
-          <div key={it!.id} style={{ width: 64, height: 64, background: '#fff', borderRadius: 12, padding: 6 }}><ItemImg item={it} className="fill" /></div>
-        ))}
+      <div style={{ width: 110, flexShrink: 0 }}>
+        <FlatLay mini pieces={{ haut, bas, chaussures, veste }} />
       </div>
+      <div style={{ flex: 1 }} />
       <div className="stack" style={{ gap: 6 }}>
         <Link to={creatorLink({ haut, bas, chaussures, veste })} className="btn small primary">Ouvrir</Link>
         <button className="btn small" style={{ background: '#fff' }} onClick={() => confirm('Supprimer cette tenue ?') && db.outfits.delete(outfit.id!)}>Supprimer</button>

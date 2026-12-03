@@ -164,3 +164,18 @@ h2 { font-family: var(--font-title); font-weight: 800; font-size: 18px; letter-s
 .ReactCrop__crop-selection { border-color: #fff; }
 .segmented button { padding: 0 6px; font-size: 13px; }
 html, body { overflow-x: hidden; }
+
+/* Tenue à plat (moodboard) */
+.flatlay { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 60dvh; margin: 0 auto; background: var(--card); border-radius: 24px; overflow: hidden; }
+.flatlay .slot { position: absolute; padding: 0; border: none; background: none; display: flex; align-items: center; justify-content: center; border-radius: 18px; transition: transform 0.25s ease; }
+.flatlay .slot .piece { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(33, 25, 34, 0.14)); animation: pose 0.28s ease-out; }
+.flatlay .slot.active { background: rgba(181, 23, 79, 0.06); box-shadow: 0 0 0 1.5px rgba(181, 23, 79, 0.25); }
+.flatlay .slot.empty { border: 1.5px dashed var(--dash); color: var(--mute); font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, 0.5); }
+.flatlay.mini { aspect-ratio: 4 / 5; border-radius: 14px; background: #fff; }
+.flatlay.mini .slot .piece { filter: drop-shadow(0 3px 4px rgba(33, 25, 34, 0.12)); animation: none; }
+@keyframes pose { from { opacity: 0; transform: scale(0.94) translateY(6px); } to { opacity: 1; transform: none; } }
+.board-wrap { position: relative; }
+.board-wrap .arrow { position: absolute; width: 38px; height: 38px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); z-index: 2; }
+.board-wrap .arrow.left { left: 6px; }
+.board-wrap .arrow.right { right: 6px; }
+.suggestion .looks { width: 120px; padding: 0; background: none; }

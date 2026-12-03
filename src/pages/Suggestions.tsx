@@ -4,7 +4,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { daysSinceWorn, db, markWorn } from '../db';
 import { suggest, type Suggestion } from '../lib/suggest';
 import { MOODS, OCCASIONS, type Mood, type Occasion } from '../types';
-import { Icon, ItemImg, Toast } from '../components/ui';
+import { Icon, Toast } from '../components/ui';
+import { FlatLay } from '../components/FlatLay';
 import { useWeather } from './Today';
 
 export function creatorLink(s: Partial<Suggestion>) {
@@ -56,9 +57,7 @@ export default function Suggestions() {
       {list.map((s, i) => (
         <article key={`${seed}-${i}`} className="card suggestion">
           <div className="looks">
-            <ItemImg item={s.haut} />
-            <ItemImg item={s.bas} />
-            {s.chaussures && <ItemImg item={s.chaussures} className="shoe" />}
+            <FlatLay mini pieces={{ haut: s.haut, bas: s.bas, chaussures: s.chaussures, veste: s.veste }} />
           </div>
           <div className="stack" style={{ gap: 8, flex: 1, minWidth: 0 }}>
             <span className="small" style={{ fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: 0.4, fontSize: 12 }}>Proposition {i + 1}</span>

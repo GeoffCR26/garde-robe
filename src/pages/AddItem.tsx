@@ -137,7 +137,7 @@ export default function AddItem() {
             <button className="btn" style={{ flex: 1, background: '#fff' }} onClick={() => galleryRef.current?.click()}><Icon name="image" size={20} />Galerie</button>
           </div>
           <p className="small muted" style={{ margin: 0, lineHeight: 1.5 }}>
-            Pose le vêtement à plat ou sur un cintre, devant un fond uni. Le fond est retiré automatiquement.
+            Pour un beau rendu, photographie le vêtement à plat ou sur un cintre, devant un fond uni, ou utilise la photo du site où il a été acheté. Le fond est retiré automatiquement.
             Astuce iPhone : dans Photos, un appui long sur le vêtement puis « Partager » et « Enregistrer l'image » donne une image déjà détourée.
           </p>
         </div>
