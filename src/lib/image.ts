@@ -64,6 +64,18 @@ export async function trimTransparent(png: Blob) {
   return canvasToBlob(out);
 }
 
+// Découpe la zone choisie par l'utilisatrice (coordonnées en pixels de l'image d'origine)
+export async function cropBlob(file: Blob, rect: { x: number; y: number; width: number; height: number }, keepAlpha: boolean) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' } as ImageBitmapOptions);
+  const scale = Math.min(1, 1600 / Math.max(rect.width, rect.height));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(rect.width * scale));
+  c.height = Math.max(1, Math.round(rect.height * scale));
+  c.getContext('2d')!.drawImage(bmp, rect.x, rect.y, rect.width, rect.height, 0, 0, c.width, c.height);
+  bmp.close();
+  return keepAlpha ? canvasToBlob(c) : canvasToBlob(c, 'image/jpeg', 0.92);
+}
+
 // Photo sans détourage (repli) : simple redimensionnement
 export async function resizeOnly(file: Blob) {
   return canvasToBlob(await toCanvas(file), 'image/jpeg', 0.88);
